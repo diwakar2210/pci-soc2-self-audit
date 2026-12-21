@@ -1,80 +1,67 @@
-# PCI DSS + SOC 2 Self-Audit Skill
+# PCI DSS + SOC 2 Self-Audit Skills
 
-An agent skill for honest **readiness** self-audits against PCI DSS and SOC 2 Type II on any
-software or service project — tiered from a quick scan (hours) to a pre-attestation dry run
-(days), with the evidence discipline an assessor (QSA) or CPA firm will actually test.
+Two agent skills for honest **readiness** self-audits — one per framework — kept in one repo
+because they share an evidence doctrine, a probe catalogue and templates, while their scopes,
+controls and formal routes differ.
 
-**This skill never certifies anything.** PCI validation is a SAQ + Attestation of Compliance
+**Neither skill certifies anything.** PCI validation is a SAQ + Attestation of Compliance
 submitted via your acquirer, or a Report on Compliance by a QSA. SOC 2 examinations are
-performed only by an independent licensed CPA firm under SSAE 18. This skill prepares you to
-pass those engagements; it does not replace them.
+performed only by an independent licensed CPA firm under SSAE 18. These skills prepare you to
+pass those engagements; they do not replace them.
 
-## What it does
+| Skill | Covers | Formal route it prepares you for |
+|---|---|---|
+| [`skills/pci-dss-self-audit`](skills/pci-dss-self-audit/SKILL.md) | PCI DSS **v4.0.1**: per-channel SAQ decision tree, scope/segmentation confirmation (Req 12.5.2), all 12 requirements with technical probes | SAQ + AoC via acquirer, or ROC by a QSA; ASV scans; pen tests |
+| [`skills/soc2-self-audit`](skills/soc2-self-audit/SKILL.md) | SOC 2: category selection (Security / Availability / Processing Integrity / Confidentiality / Privacy), boundary, subservice orgs & CUECs, CC1–CC9 + A1/PI1/C1/P1–P8 across an observation window | Type II examination by an independent CPA firm (§1–§5 report) |
 
-- **Phase 0 — scope first:** per-channel SAQ decision tree (PCI), scope/segmentation
-  confirmation (Req 12.5.2), SOC 2 category selection (Security / Availability / Processing
-  Integrity / Confidentiality / Privacy) and boundary/subservice/CUEC documentation.
-- **Phase 1 — PCI DSS v4.0.1:** all 12 requirements with technical probes (secrets/defaults,
-  stored-CHD negatives, TLS, patching SLAs, logging retention, scans and pen tests).
-- **Phase 2 — SOC 2 (2017 TSC, revised points of focus 2022):** CC1–CC9 plus A1, PI1, C1 and
-  P1–P8, with the evidence a CPA samples across the observation window.
-- **Phase 3 — one control matrix** mapping PCI ↔ SOC so evidence is collected once and reused.
-- **Phase 4 — probe catalogue:** authn/authz & IDOR, money/data integrity (idempotency across
-  timeouts, retries, restarts), SSRF, platform hardening, log hygiene, supply chain, crypto/keys.
-- **Phase 5 — execution workflow:** charter → inventory → matrix → ranked gaps → auditor-style
-  sampling dry run → formal QSA/CPA route → continuous cadence calendar.
-- **Phase 6 — report format:** dated `SUMMARY.md` + `REPORT.md` with per-finding severity,
-  requirement/criteria mapping, evidence, and PASS / SKIP / FAIL discipline (a skip is never
-  reported as a pass).
+Both skills share: audit tiers (T1 Quick scan → T2 Readiness audit → T3 Pre-attestation dry
+run), the evidence doctrine (operating evidence dated across the period; PASS / SKIP / FAIL —
+a skip is never a pass), the technical probe catalogue, a cross-framework control matrix for
+evidence reuse, auditor-style sampling, and the fillable templates in each skill's
+`templates/` folder. Run one skill per framework, or both and merge the two control matrices
+(the templates are identical by design so the merged matrix dedupes cleanly).
 
-Re-verify standard versions at the start of every audit (SKILL.md Appendix B). As researched in
-Dec 2026: PCI DSS v4.0.1 is the only active version; SOC 2 uses the 2017 Trust Services
-Criteria with revised points of focus (2022) — confirm the engagement version with your CPA.
+Re-verify standard versions at the start of every audit (each SKILL.md, Appendix B). As
+researched in Dec 2026: PCI DSS v4.0.1 is the only active version; SOC 2 uses the 2017 Trust
+Services Criteria with revised points of focus (2022) — confirm the engagement criteria
+version with your CPA.
 
 ## Install
 
-Clone this repo into your agent's skills directory under the name `pci-soc2-self-audit`:
+Copy (or clone) the folder for the skill you want into your agent's skills directory:
 
 ```bash
-# OpenCode / generic agents
-git clone https://github.com/diwakar2210/pci-soc2-self-audit ~/.config/opencode/skills/pci-soc2-self-audit
+# OpenCode / generic agents — PCI only
+git clone --depth 1 https://github.com/diwakar2210/pci-soc2-self-audit /tmp/pci-soc2-skills
+cp -R /tmp/pci-soc2-skills/skills/pci-dss-self-audit ~/.config/opencode/skills/
 
-# Muse / compatible agents
-git clone https://github.com/diwakar2210/pci-soc2-self-audit ~/.agents/skills/pci-soc2-self-audit
+# Muse / compatible agents — SOC 2 only
+cp -R /tmp/pci-soc2-skills/skills/soc2-self-audit ~/.agents/skills/
 ```
 
-Or copy `SKILL.md` (and optionally `templates/`) into an existing skills folder.
-Invoke it by asking for a PCI DSS / SOC 2 readiness audit or self-audit on a project, and pick a
-tier: **T1 Quick scan**, **T2 Readiness audit** (default), or **T3 Pre-attestation dry run**.
+Each skill folder is self-contained (`SKILL.md` + `templates/`), so a single-folder copy is a
+complete install. Invoke by asking for a PCI DSS readiness audit or a SOC 2 readiness audit,
+then pick a tier: **T1 Quick scan**, **T2 Readiness audit** (default), **T3 Pre-attestation dry run**.
 
 ## Structure
 
 ```
 pci-soc2-self-audit/
-├── SKILL.md                  # the skill (frontmatter + full audit method, Phases 0–6, Appendices A–D)
-├── templates/                # fillable evidence templates extracted from Appendix D
-│   ├── control-matrix.csv        # D1 — one row per control (PCI ↔ SOC mapping)
-│   ├── targeted-risk-analysis.md # D2 — PCI 12.3.1/12.3.2 one-pager
-│   ├── risk-register.csv         # D3 — SOC 2 CC3/CC9 risk register
-│   ├── access-review-pack.md     # D4 — access review + joiner/mover/leaver evidence pack
-│   ├── incident-tabletop.md      # D5 — 30–45 min tabletop exercise script
-│   ├── evidence-index.csv        # D6 — artefact index with SHA-256 hashes
-│   └── sampling-log.csv          # D7 — dry-run sampling log (attempt failures count as findings)
 ├── README.md
-└── LICENSE
+├── LICENSE
+├── skills/
+│   ├── pci-dss-self-audit/
+│   │   ├── SKILL.md        # Phase 0 (SAQ tree, scope) · Phase 1 (R1–R12) · probes · workflow · Appendices A–D
+│   │   └── templates/      # control matrix, TRA one-pager, risk register, access-review pack,
+│   │                       # incident tabletop, evidence index (hashed), sampling log
+│   └── soc2-self-audit/
+│       ├── SKILL.md        # Phase 0 (categories/boundary) · Phase 2 (CC/A/PI/C/P) · probes · workflow · Appendices A–D
+│       └── templates/      # identical copies — deliberately, so one skill installs alone
+└── .gitignore
 ```
-
-## Evidence doctrine (the short version)
-
-- A control counts only with **operating evidence dated across the period** — a policy alone
-  never passes. Hierarchy: system-generated logs > tool exports > screenshots > attestations.
-- Backdated evidence is a Critical integrity failure.
-- Every control: `intended → implemented → dated artefact/sample → tested → result/gap`.
-- Distinguish **PASS** (tested, evidence seen), **SKIP** (unavailable — named, never passed),
-  **FAIL/GAP** (tested, missing or broken).
 
 ## License
 
-MIT — see `LICENSE`. Use freely; the hard limits in `SKILL.md` are part of the method, not
-legal boilerplate: confirm your validation route with your acquirer, and engage a QSA/CPA for
-any formal attestation.
+MIT — see `LICENSE`. The hard limits stated at the top of each `SKILL.md` are part of the
+method, not legal boilerplate: confirm your validation route with your acquirer, and engage a
+QSA/CPA for any formal attestation.
