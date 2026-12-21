@@ -1,0 +1,8 @@
+# OS / editor noise — never commit audit working files or evidence artefacts here.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tmp
+*-audit-*/
+evidence/

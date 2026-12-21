@@ -1,0 +1,3 @@
+control_id,title,owner,frequency,implementation,evidence_artefact,evidence_location,first_operating_date,last_sampled,result_PFS,PCI_reqs,SOC_criteria,notes
+AC-01,Quarterly user-access review,Head of Eng,Quarterly,IdP access-list export reviewed+signed,access-review-2026Q3.pdf,/evidence/ac/,2026-01-15,2026-10-02,PASS,PCI 7.2.4/8.2; SOC CC6.1/CC6.3,
+LG-01,Daily critical-log review,On-call lead,Daily,SIEM queue cleared daily,log-review-log.csv,/evidence/logs/,2026-02-01,2026-10-01,GAP: 2026-08 missing,PCI 10.4.2; SOC CC7.2,
